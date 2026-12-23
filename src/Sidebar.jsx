@@ -47,6 +47,15 @@ function makePresets() {
       cycles: 1, breakAfterCycles: 0, breakSegment: null,
       autoStart: true, loopAll: false, notify: true,
     },
+    backExercise: {
+      segments: [
+        ...Array.from({ length: 10 }, () => ({ id: generateId(), name: 'Work', type: 'work', durationMinutes: 0, durationSeconds: 11, duration: 11, sound: 'beep', frequency: 880, volume: 70, soundRepeats: 1, runs: 1 })),
+        { id: generateId(), name: 'Break', type: 'break', durationMinutes: 0, durationSeconds: 10, duration: 10, sound: 'beep', frequency: 660, volume: 60, soundRepeats: 1, runs: 1 },
+      ],
+      cycles: 10, breakAfterCycles: 99,
+      breakSegment: { id: generateId(), name: 'Long Break', type: 'rest', durationMinutes: 0, durationSeconds: 30, duration: 30, sound: 'chime', frequency: 528, volume: 70, soundRepeats: 2 },
+      autoStart: true, loopAll: false, notify: true,
+    },
   };
 }
 
@@ -152,6 +161,7 @@ export default function Sidebar({ config, onConfigChange, activeSegmentId }) {
                 ['study', 'Study'],
                 ['tabata', 'Tabata'],
                 ['eyeExercise', 'Eye Exercise'],
+                ['backExercise', 'Back Exercise'],
               ].map(([key, label]) => (
                 <button key={key} className="btn btn-ghost btn-sm" onClick={() => applyPreset(key)}>{label}</button>
               ))}
