@@ -121,6 +121,19 @@ export default function SegmentEditor({ segment, onSave, onCancel, isNew }) {
         </select>
       </div>
 
+      {/* Runs */}
+      <div className="form-group" style={{ marginBottom: 0 }}>
+        <label className="form-label">Runs (repeat this segment)</label>
+        <input
+          className="form-input"
+          type="number"
+          min={1}
+          max={99}
+          value={form.runs ?? 1}
+          onChange={e => set('runs', Math.max(1, parseInt(e.target.value) || 1))}
+        />
+      </div>
+
       {/* Actions */}
       <div style={{ display: 'flex', gap: 8, marginTop: 4 }}>
         <button className="btn btn-ghost btn-sm" onClick={previewSound} type="button">▶ Preview Sound</button>
@@ -153,6 +166,7 @@ export function createDefaultSegment(overrides = {}) {
     frequency: 880,
     volume: 70,
     soundRepeats: 1,
+    runs: 1,
     ...overrides,
   };
 }

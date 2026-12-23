@@ -7,8 +7,8 @@ function makePresets() {
   return {
     pomodoro: {
       segments: [
-        { id: generateId(), name: 'Focus', type: 'work', durationMinutes: 25, durationSeconds: 0, duration: 1500, sound: 'ding', frequency: 880, volume: 70, soundRepeats: 1 },
-        { id: generateId(), name: 'Short Break', type: 'break', durationMinutes: 5, durationSeconds: 0, duration: 300, sound: 'chime', frequency: 660, volume: 60, soundRepeats: 1 },
+        { id: generateId(), name: 'Focus', type: 'work', durationMinutes: 25, durationSeconds: 0, duration: 1500, sound: 'ding', frequency: 880, volume: 70, soundRepeats: 1, runs: 1 },
+        { id: generateId(), name: 'Short Break', type: 'break', durationMinutes: 5, durationSeconds: 0, duration: 300, sound: 'chime', frequency: 660, volume: 60, soundRepeats: 1, runs: 1 },
       ],
       cycles: 4, breakAfterCycles: 4,
       breakSegment: { id: generateId(), name: 'Long Break', type: 'rest', durationMinutes: 15, durationSeconds: 0, duration: 900, sound: 'chime', frequency: 528, volume: 70, soundRepeats: 2 },
@@ -16,26 +16,35 @@ function makePresets() {
     },
     hiit: {
       segments: [
-        { id: generateId(), name: 'Work', type: 'work', durationMinutes: 0, durationSeconds: 20, duration: 20, sound: 'alert', frequency: 1000, volume: 80, soundRepeats: 2 },
-        { id: generateId(), name: 'Rest', type: 'break', durationMinutes: 0, durationSeconds: 10, duration: 10, sound: 'beep', frequency: 660, volume: 60, soundRepeats: 1 },
+        { id: generateId(), name: 'Work', type: 'work', durationMinutes: 0, durationSeconds: 20, duration: 20, sound: 'alert', frequency: 1000, volume: 80, soundRepeats: 2, runs: 1 },
+        { id: generateId(), name: 'Rest', type: 'break', durationMinutes: 0, durationSeconds: 10, duration: 10, sound: 'beep', frequency: 660, volume: 60, soundRepeats: 1, runs: 1 },
       ],
       cycles: 8, breakAfterCycles: 0, breakSegment: null,
       autoStart: true, loopAll: false, notify: true,
     },
     study: {
       segments: [
-        { id: generateId(), name: 'Study', type: 'work', durationMinutes: 50, durationSeconds: 0, duration: 3000, sound: 'ding', frequency: 880, volume: 70, soundRepeats: 1 },
-        { id: generateId(), name: 'Break', type: 'break', durationMinutes: 10, durationSeconds: 0, duration: 600, sound: 'chime', frequency: 660, volume: 60, soundRepeats: 1 },
+        { id: generateId(), name: 'Study', type: 'work', durationMinutes: 50, durationSeconds: 0, duration: 3000, sound: 'ding', frequency: 880, volume: 70, soundRepeats: 1, runs: 1 },
+        { id: generateId(), name: 'Break', type: 'break', durationMinutes: 10, durationSeconds: 0, duration: 600, sound: 'chime', frequency: 660, volume: 60, soundRepeats: 1, runs: 1 },
       ],
       cycles: 4, breakAfterCycles: 0, breakSegment: null,
       autoStart: true, loopAll: false, notify: true,
     },
     tabata: {
       segments: [
-        { id: generateId(), name: 'Exercise', type: 'work', durationMinutes: 0, durationSeconds: 20, duration: 20, sound: 'double-beep', frequency: 1000, volume: 80, soundRepeats: 3 },
-        { id: generateId(), name: 'Rest', type: 'break', durationMinutes: 0, durationSeconds: 10, duration: 10, sound: 'beep', frequency: 600, volume: 60, soundRepeats: 1 },
+        { id: generateId(), name: 'Exercise', type: 'work', durationMinutes: 0, durationSeconds: 20, duration: 20, sound: 'double-beep', frequency: 1000, volume: 80, soundRepeats: 3, runs: 1 },
+        { id: generateId(), name: 'Rest', type: 'break', durationMinutes: 0, durationSeconds: 10, duration: 10, sound: 'beep', frequency: 600, volume: 60, soundRepeats: 1, runs: 1 },
       ],
       cycles: 8, breakAfterCycles: 0, breakSegment: null,
+      autoStart: true, loopAll: false, notify: true,
+    },
+    eyeExercise: {
+      segments: [
+        { id: generateId(), name: 'Near/Far 1m', type: 'work', durationMinutes: 1, durationSeconds: 0, duration: 60, sound: 'beep', frequency: 880, volume: 70, soundRepeats: 1, runs: 6 },
+        { id: generateId(), name: 'Rest 30m', type: 'break', durationMinutes: 30, durationSeconds: 0, duration: 1800, sound: 'chime', frequency: 660, volume: 70, soundRepeats: 1, runs: 6 },
+        { id: generateId(), name: 'Rest 15m', type: 'rest', durationMinutes: 15, durationSeconds: 0, duration: 900, sound: 'ding', frequency: 760, volume: 70, soundRepeats: 1, runs: 6 },
+      ],
+      cycles: 1, breakAfterCycles: 0, breakSegment: null,
       autoStart: true, loopAll: false, notify: true,
     },
   };
@@ -55,7 +64,8 @@ function SegmentItem({ seg, index, isExpanded, onToggle, onUpdate, onDelete, onM
           <div className="segment-meta">
             <span>⏱ {formatTime(seg.duration)}</span>
             <span>🔊 {seg.sound}</span>
-            {seg.soundRepeats > 1 && <span className="rounds-badge">{seg.soundRepeats}×</span>}
+            {seg.soundRepeats > 1 && <span className="rounds-badge">🔔{seg.soundRepeats}×</span>}
+            {(seg.runs || 1) > 1 && <span className="rounds-badge">↻{seg.runs}×</span>}
           </div>
         </div>
         <div className="segment-actions" onClick={e => e.stopPropagation()}>
@@ -90,6 +100,10 @@ export default function Sidebar({ config, onConfigChange, activeSegmentId }) {
   const [activeTab, setActiveTab] = useState('segments');
 
   const updateSegments = (segs) => onConfigChange({ ...config, segments: segs });
+  const applyPreset = (key) => {
+    const preset = makePresets()[key];
+    if (preset) { onConfigChange(preset); setExpandedId(null); setShowAddForm(false); }
+  };
 
   const handleAdd = (seg) => {
     updateSegments([...config.segments, seg]);
@@ -128,6 +142,22 @@ export default function Sidebar({ config, onConfigChange, activeSegmentId }) {
 
       {activeTab === 'segments' && (
         <>
+          {/* Presets */}
+          <div>
+            <div className="section-label">Presets</div>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              {[
+                ['pomodoro', 'Pomodoro'],
+                ['hiit', 'HIIT'],
+                ['study', 'Study'],
+                ['tabata', 'Tabata'],
+                ['eyeExercise', 'Eye Exercise'],
+              ].map(([key, label]) => (
+                <button key={key} className="btn btn-ghost btn-sm" onClick={() => applyPreset(key)}>{label}</button>
+              ))}
+            </div>
+          </div>
+
           {/* Segments List */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             {config.segments.length === 0 ? (

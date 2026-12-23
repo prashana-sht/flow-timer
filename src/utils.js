@@ -129,7 +129,10 @@ export function buildTimerSequence(config) {
 
   for (let cycle = 0; cycle < cycles; cycle++) {
     for (const seg of segments) {
-      sequence.push({ ...seg, cycle: cycle + 1 });
+      const runs = Math.max(1, seg.runs || 1);
+      for (let r = 0; r < runs; r++) {
+        sequence.push({ ...seg, cycle: cycle + 1, run: r + 1, runs });
+      }
     }
     // Insert break after each cycle except the last (if configured)
     if (breakAfterCycles > 0 && breakSegment && (cycle + 1) % breakAfterCycles === 0 && cycle + 1 < cycles) {

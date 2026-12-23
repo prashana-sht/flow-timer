@@ -180,7 +180,7 @@ export default function TimerDisplay({ config, onToast }) {
           </div>
           <div className="timer-session-round">
             {totalSteps > 0
-              ? <>Step {seqIndex + 1} of {totalSteps}{config.cycles > 1 && ` · Cycle ${cycle}/${config.cycles}`}</>
+              ? <>Step {seqIndex + 1} of {totalSteps}{config.cycles > 1 && ` · Cycle ${cycle}/${config.cycles}`}{currentSeg?.runs > 1 && ` · Run ${currentSeg.run}/${currentSeg.runs}`}</>
               : 'Add segments to begin'}
           </div>
         </div>
